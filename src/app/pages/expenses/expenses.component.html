@@ -1,0 +1,39 @@
+<div class="container">
+  <h1>💰 Expense Tracker</h1>
+
+  <div class="balance-card">
+    <p>Total Balance</p>
+    <h2>₹{{ expenseService.getBalance() }}</h2>
+  </div>
+
+  <div class="summary">
+    <div class="income">
+      <p>Income</p>
+      <h3>₹{{ expenseService.getTotalIncome() }}</h3>
+    </div>
+    <div class="expense">
+      <p>Expense</p>
+      <h3>₹{{ expenseService.getTotalExpense() }}</h3>
+    </div>
+  </div>
+
+  <div class="form">
+    <input [(ngModel)]="title" placeholder="Title (e.g. Salary)" />
+    <input [(ngModel)]="amount" type="number" placeholder="Amount" />
+    <select [(ngModel)]="type">
+      <option value="income">+ Income</option>
+      <option value="expense">- Expense</option>
+    </select>
+    <button (click)="add()">Add</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let t of expenseService.transactions"
+        [class.income-item]="t.type === 'income'"
+        [class.expense-item]="t.type === 'expense'">
+      <span>{{ t.title }}</span>
+      <span>{{ t.type === 'income' ? '+' : '-' }}₹{{ t.amount }}</span>
+      <button (click)="expenseService.deleteTransaction(t.id)">❌</button>
+    </li>
+  </ul>
+</div>
